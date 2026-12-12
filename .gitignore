@@ -1,9 +1,33 @@
+
+# Maven build files
 target/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# IDE files
 .idea/
 .vscode/
 *.iml
+
+# Logs
 *.log
 
-.env.*
-!.env.example
+# Java compiled files
+*.class
+
+# Java archives
+*.jar
+*.war
+*.nar
+*.ear
+
+# Temporary files
+*.ctxt
+.mtj.tmp/
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
