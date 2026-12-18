@@ -1,3 +1,4 @@
+
 package com.time.docaccess.config;
 
 import com.time.docaccess.model.Role;
@@ -12,11 +13,11 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
-/** Creates the first ADMIN from environment variables (admins cannot self-register). */
 @Component
 public class DataSeeder implements CommandLineRunner {
 
-    private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
+    private static final Logger log =
+            LoggerFactory.getLogger(DataSeeder.class);
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -24,10 +25,13 @@ public class DataSeeder implements CommandLineRunner {
     private final String adminEmail;
     private final String adminPassword;
 
-    public DataSeeder(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                      @Value("${app.admin.name}") String adminName,
-                      @Value("${app.admin.email}") String adminEmail,
-                      @Value("${app.admin.password}") String adminPassword) {
+    public DataSeeder(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            @Value("${app.admin.name}") String adminName,
+            @Value("${app.admin.email}") String adminEmail,
+            @Value("${app.admin.password}") String adminPassword) {
+
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.adminName = adminName;
@@ -37,21 +41,39 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (adminEmail.isBlank() || adminPassword.isBlank()) {
-            log.warn("ADMIN_EMAIL / ADMIN_PASSWORD not set - no admin account was seeded");
+
+        if (adminEmail == null || adminEmail.isBlank()
+                || adminPassword == null || adminPassword.isBlank()) {
+            log.warn("Admin environment variables are missing.");
             return;
         }
+
         String email = adminEmail.trim().toLowerCase();
-        if (userRepository.existsByEmail(email)) {
+
+        User admin = userRepository.findByEmail(email).orElse(null);
+
+        if (admin == null) {
+            admin = User.builder()
+                    .name(adminName)
+                    .email(email)
+                    .passwordHash(passwordEncoder.encode(adminPassword))
+                    .role(Role.ADMIN)
+                    .createdAt(Instant.now())
+                    .build();
+
+            userRepository.save(admin);
+            log.info("Admin account created.");
             return;
         }
-        userRepository.save(User.builder()
-                .name(adminName)
-                .email(email)
-                .passwordHash(passwordEncoder.encode(adminPassword))
-                .role(Role.ADMIN)
-                .createdAt(Instant.now())
-                .build());
-        log.info("Seeded admin account {}", email);
+
+        if (admin.getRole() != Role.ADMIN) {
+            log.error("Existing account is not an ADMIN. No changes made.");
+            return;
+        }
+
+        admin.setPasswordHash(passwordEncoder.encode(adminPassword));
+        userRepository.save(admin);
+
+        log.info("Existing admin password updated successfully.");
     }
 }
