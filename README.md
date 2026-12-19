@@ -1,4 +1,3 @@
-
 # Document Access Control System – Backend (FSD-16)
 
 ## 1. Project overview
@@ -27,25 +26,29 @@ Only documents with APPROVED access can be downloaded by users. Other download a
 
 ## 4. API endpoints
 
-| Method | Path |
-|---|---|
-| POST | `/api/auth/register` |
-| POST | `/api/auth/login` |
-| GET | `/api/auth/me` |
-| GET | `/api/health` |
-| GET | `/api/documents` |
-| GET | `/api/documents/{id}` |
-| POST | `/api/documents` |
-| PUT | `/api/documents/{id}` |
-| DELETE | `/api/documents/{id}` |
-| POST | `/api/documents/{id}/access-request` |
-| GET | `/api/documents/{id}/download` |
-| GET | `/api/access-requests/my` |
-| GET | `/api/access-requests` |
-| PUT | `/api/access-requests/{id}/approve` |
-| PUT | `/api/access-requests/{id}/reject` |
+**Live Swagger Documentation:**  
+[Open Swagger UI – Explore and Test API Endpoints](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html)
+
+| Method | Path | Swagger Documentation |
+|---|---|---|
+| POST | `/api/auth/register` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| POST | `/api/auth/login` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/auth/me` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/health` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/documents` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/documents/{id}` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| POST | `/api/documents` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| PUT | `/api/documents/{id}` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| DELETE | `/api/documents/{id}` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| POST | `/api/documents/{id}/access-request` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/documents/{id}/download` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/access-requests/my` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| GET | `/api/access-requests` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| PUT | `/api/access-requests/{id}/approve` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
+| PUT | `/api/access-requests/{id}/reject` | [View APIs](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html) |
 
 Protected endpoints require:
+
 `Authorization: Bearer <token>`
 
 ## 5. Database collections
@@ -96,6 +99,8 @@ Health check:
 
 ## 9. Live links
 
-- Frontend: Add link
-- Backend: Add link
-- Swagger: `<backend-url>/swagger-ui/index.html`
+- **Frontend:** [Open Document Access Control System](https://document-access-frontend.vercel.app/)
+- **Backend:** [Backend – Render](https://document-access-control-system-backend-p9zy.onrender.com/)
+- **Swagger:** [Open Live API Documentation](https://document-access-control-system-backend-p9zy.onrender.com/swagger-ui/index.html)
+- **Backend GitHub:** [BACKEND Repository](https://github.com/sanjananatarajan3680-svg/BACKEND)
+- **Frontend GitHub:** [FRONTEND Repository](https://github.com/sanjananatarajan3680-svg/FRONTEND)
